@@ -49,23 +49,70 @@ from util_package import text_manager
 from util_package.text_manager import TEXT, is_newline, is_space, remove_punctuation_marks
 
 def find_largest_word(text):
-    # Write here your code
-    pass                
+    
+    paraulallarga = ''
+    paraula = ''
+    textnet = remove_punctuation_marks(text)
+
+    # Una vegada li hem tret els signes de puntuació recorrem lletra a lletra
+    # si el caràcter no és ni final de paraula ni de línia anem formant una paraula, fins que arribem al final de la paraula
+    # si la nova paraula és més llarga que la paraula guardada la substituim. I, sigui més gran o no, inicialitzem la paraula
+    for lletra in textnet:
+        if not is_space(lletra) and not is_newline(lletra):
+            paraula += lletra
+        else:
+            if len(paraula) > len(paraulallarga):
+                paraulallarga = paraula
+            paraula = ''
+    #com que la última paraula pot ser que no acabi ni en espai ni en salt de línia comprovo la paraula que queda
+    if len(paraula) > len (paraulallarga):
+        paraulallarga = paraula
+    return paraulallarga
+            
 
 def is_palindrome_word(word):
-    # Write here your code
-    pass
-    
-
+    if len(word) > 1:
+        if word[0].lower() == word[-1].lower():
+            return is_palindrome_word(word[1:-1])
+        else:
+            return False
+    else:
+        return True
 
 def count_palindrome_words(text):
-    # Write here your code
-    pass
+    paraula = ''
+    textnet = remove_punctuation_marks(text)
+    comptador = 0
+    for lletra in textnet:
+        if not is_space(lletra) and not is_newline(lletra):
+            paraula += lletra
+        else:
+            #print (paraula)
+            if is_palindrome_word(paraula) and len(paraula) > 0:
+                comptador += 1
+                #print (paraula, "   ", len(paraula), "    ", comptador) 
+            paraula = ""
+    if is_palindrome_word(paraula) and len(paraula) > 0:
+        comptador += 1
+    
+    return comptador
 
 
 def find_size_largest_sentence(text, filter):
-    # Write here your code
-    pass
+    frasellarga = ''
+    frase = ''
+
+    if not filter in text:
+        raise (ValueError("El filtre no es troba al text"))
+    for lletra in text:
+        if not is_newline(lletra):
+            frase += lletra
+        else:
+            #print (frase)
+            if len(frase) > len(frasellarga) and filter in frase:
+                frasellarga = frase
+            frase = ''
+    return len(frasellarga)
 
 
 # Si quieres probar tu código, descomenta las siguientes líneas y ejecuta el script
